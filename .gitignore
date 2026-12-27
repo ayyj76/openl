@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+engine/.venv/
+engine/models/*.pt
+.agents/
+.codex/
+.impeccable/
+.omx/
+recording/
+research_candidate/
+data/outputs/live_runs/
+data/outputs/live_input.png
+data/outputs/live_output.png
+data/outputs/latest_evidence.json

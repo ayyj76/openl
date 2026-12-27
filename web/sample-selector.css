@@ -1,0 +1,13 @@
+.sample-selector { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid #d2dddb; }
+.sample-selector h3 { margin: 0 0 10px; font-size: 16px; line-height: 1.4; }
+.sample-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sample-choice { padding: 4px; min-width: 0; border: 2px solid transparent; background: #e8efed; color: #233d39; cursor: pointer; text-align: center; }
+.sample-choice[aria-pressed="true"] { border-color: #146e66; background: #d8ebe6; }
+.sample-choice:hover { background: #dcebe7; }
+.sample-choice img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #11191b; }
+.sample-choice span { display: block; padding-top: 3px; font-size: 12px; line-height: 1.4; }
+#sample-status, .sample-attribution { margin: 8px 0 0; color: #405a56; font-size: 13px; line-height: 1.5; }
+.sample-attribution summary { cursor: pointer; color: #145b54; }
+.sample-attribution p { margin: 6px 0 0; overflow-wrap: anywhere; }
+.sample-attribution a { color: #145b54; }
+@media (max-width: 760px) { .sample-list { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

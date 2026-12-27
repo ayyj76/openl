@@ -1,0 +1,6 @@
+{
+  "input_path": "example_input.png",
+  "output_path": "example_output.png",
+  "evidence_path": "example_evidence.json",
+  "provenance": "example_evidence.json; source: data/provenance.json"
+}

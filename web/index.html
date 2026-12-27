@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f6f7" />
+    <title>虚拟对比增强 MRI · 研究演示</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./sample-selector.css" />
+    <link rel="stylesheet" href="./session-history.css" />
+    <link rel="stylesheet" href="./comparison.css" />
+    <script src="./session-history.js" defer></script>
+    <script src="./app.js" defer></script>
+    <script src="./sample-selector.js" defer></script>
+    <script src="./comparison.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="header-identity"><a class="brand" href="#top" aria-label="回到页面顶部">
+          <span class="brand-copy"><strong>OpenL MRI</strong></span>
+        </a><h1>乳腺 MRI 虚拟增强</h1><span class="header-purpose">研究演示</span></div>
+        <div class="topbar-right">
+          <span class="local-tag checking" id="local-tag" role="status"><span class="tag-dot" aria-hidden="true"></span><span id="local-tag-label">检查服务中</span></span>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="workspace" aria-label="MRI 模型演示操作区">
+          <div class="section-heading">
+            <div><h2>影像工作台</h2></div>
+            <div class="system-area"><div class="system-state" id="system-state" role="status" aria-live="polite"><span class="state-dot"></span><span id="system-message">正在检查本地服务…</span></div><button class="text-button" id="refresh-status" type="button">重新检查</button></div>
+          </div>
+              <details class="research-input">
+                <summary class="research-summary" id="research-title">自选研究输入（NPY）</summary>
+                <div class="research-body">
+                <div class="research-layout">
+                <section class="research-spec" aria-labelledby="research-spec-title">
+                <h3 id="research-spec-title">1. 准备并选择文件</h3>
+                <p>增强前乳腺 MRI 单切片：二维 NPY，little-endian float32、C 连续，每维 1–512，数值有限且不全相同。</p>
+                <p>方向须与训练输入一致，胸廓朝下。原流程将提取的切片逆时针旋转 90°；已对齐的数组无需再次旋转。</p>
+                <p>归一化一次：<code>(raw - 107.41193853581365) / 219.96180535228203</code>。</p>
+                <input id="research-file" type="file" accept=".npy,application/octet-stream" aria-label="选择预处理二维 NPY 研究数组" aria-describedby="research-file-status" />
+                <p class="file-status" id="research-file-status" aria-live="polite">尚未选择文件。</p>
+                </section>
+                <section class="research-confirm" aria-labelledby="research-confirm-title">
+                <fieldset class="research-checks">
+                  <legend id="research-confirm-title">2. 发送前逐项确认</legend>
+                  <label><input id="consent-rights" type="checkbox" /> 我有权使用这份数据。</label>
+                  <label><input id="consent-deidentified" type="checkbox" /> 数据已去标识，不含身份信息。</label>
+                  <label><input id="consent-orientation" type="checkbox" /> 最终方向与训练输入一致，胸廓朝下；已对齐的数据没有重复旋转。</label>
+                  <label><input id="consent-normalized" type="checkbox" /> 预处理已按上述公式完成，归一化只执行一次。</label>
+                </fieldset>
+                <button class="action-button primary research-button" id="research-button" type="button" disabled><span class="button-copy"><strong>运行自选研究推理</strong></span></button>
+                <p id="research-readiness" class="research-readiness" role="status" aria-live="polite">请选择 NPY 文件并逐项确认。</p>
+                <p id="research-error" class="research-error" role="alert" hidden></p>
+                </section>
+                </div>
+                </div>
+              </details>
+
+          <div class="workspace-grid">
+            <aside class="control-panel">
+              <section class="sample-selector" aria-labelledby="sample-selector-title">
+                <h3 id="sample-selector-title">选择公开切片</h3>
+                <div id="sample-list" class="sample-list" aria-label="公开切片"></div>
+                <p id="sample-status" role="status">正在读取切片…</p>
+                <details class="sample-attribution"><summary>数据来源</summary><p>Li 等，I-SPY 2 Breast Dynamic Contrast Enhanced MRI Trial，The Cancer Imaging Archive，2022。<a href="https://doi.org/10.7937/TCIA.D8Z0-9T85" target="_blank" rel="noopener noreferrer">数据集引用与许可</a> · CC BY 4.0。</p></details>
+              </section>
+              <div class="panel-heading"><div><h3>运行</h3></div></div>
+              <div class="action-stack">
+                <button class="action-button primary" id="infer-button" type="button" disabled>
+                  <span class="button-copy"><strong>运行实时推理</strong></span>
+                </button>
+                <button class="action-button secondary" id="example-button" type="button" disabled>
+                  <span class="button-copy"><strong>载入缓存示例</strong></span>
+                </button>
+              </div>
+              <section class="session-history" aria-label="本次会话记录"><h4>本次会话</h4><div id="history-list"></div><button type="button" id="history-clear">清空记录</button><p id="history-status" role="status"></p></section>
+              <div class="model-status">
+                <div class="status-label">当前环境 <span class="status-live" id="model-badge">检查中</span></div>
+                <div class="status-row"><span class="status-symbol">◈</span><span>模型</span><strong id="model-state">正在检查</strong></div>
+                <div class="status-row"><span class="status-symbol">⌁</span><span>计算设备</span><strong id="device-state">—</strong></div>
+                <p class="model-message" id="model-message">正在读取本地服务状态。</p>
+              </div>
+            </aside>
+
+            <section class="results-panel" aria-labelledby="results-title">
+              <div class="results-heading"><div><div class="panel-heading compact"><div><h3 id="results-title">影像对照</h3></div></div></div><span class="result-type" id="result-type" hidden></span></div>
+              <span id="result-subtitle" hidden></span>
+              <div class="image-tools" aria-label="影像显示工具"><span>显示缩放</span><button id="zoom-out" type="button" aria-label="缩小影像">−</button><output id="zoom-level" aria-live="polite">100%</output><button id="zoom-in" type="button" aria-label="放大影像">+</button><button id="zoom-reset" type="button">重置</button><output id="pan-position">居中</output><span class="tool-note">拖动任一图，或聚焦后按方向键同步平移。</span></div>
+              <div class="image-pair" id="image-pair">
+                <div class="image-card" id="input-card">
+                  <div class="image-card-head"><span id="input-heading">公开样本 · 增强前</span><a class="download-link" id="download-input" aria-label="下载输入影像 PNG" hidden download="openl-input.png">下载 PNG</a></div>
+                  <div class="image-viewport empty-viewport" id="input-viewport" tabindex="0" role="group" aria-label="输入影像视口；载入影像后可拖动或按方向键平移"><p>等待输入影像<br><span>运行推理或载入缓存示例</span></p></div>
+                  <div class="image-caption" id="input-caption">TCIA I-SPY 2 · 增强前 MRI</div>
+                </div>
+                <div class="image-card" id="output-card">
+                  <div class="image-card-head"><span id="output-heading">模型合成结果</span><a class="download-link" id="download-output" aria-label="下载模型合成影像 PNG" hidden download="openl-output.png">下载 PNG</a></div>
+                  <div class="image-viewport empty-viewport" id="output-viewport" tabindex="0" role="group" aria-label="输出影像视口；载入影像后可拖动或按方向键平移"><p>等待合成结果<br><span>结果将在这里显示</span></p></div>
+                  <div class="image-caption" id="output-caption">模型合成影像</div>
+                </div>
+              </div>
+              <div class="overlay-controls"><label for="overlay-amount">右图叠加输入</label><span class="overlay-endpoint">合成图</span><input id="overlay-amount" type="range" min="0" max="100" value="0" step="5" disabled aria-describedby="overlay-note" /><span class="overlay-endpoint">输入图</span><span class="overlay-current">输入占比：<output id="overlay-value" for="overlay-amount">0%</output></span><span id="overlay-note">载入影像后可调整叠加比例。</span></div>
+              <details class="display-adjustments">
+                <summary>亮度与对比度</summary>
+                <div class="display-controls">
+                  <label for="display-brightness">亮度</label><input id="display-brightness" type="range" min="50" max="150" value="100" step="5" disabled /><output id="brightness-value" for="display-brightness">100%</output>
+                  <label for="display-contrast">对比度</label><input id="display-contrast" type="range" min="50" max="150" value="100" step="5" disabled /><output id="contrast-value" for="display-contrast">100%</output>
+                  <button class="text-button" id="display-reset" type="button" disabled>恢复显示</button>
+                </div>
+              </details>
+              <div class="result-footer"><span class="footer-dot" aria-hidden="true"></span><span id="result-message" role="status">尚无结果。载入缓存示例或运行一次实时推理开始查看。</span><span class="elapsed" id="elapsed"></span></div>
+              <div class="summary-download-row"><button class="text-button" id="clear-result" type="button">清除当前结果</button><button class="text-button" id="download-summary" type="button" disabled>下载技术摘要（JSON）</button><button class="text-button" id="copy-summary" type="button" disabled>复制技术摘要</button><span id="summary-download-status" role="status">当前没有可导出的成功结果。</span><a id="summary-download-anchor" hidden></a></div>
+              <p class="evidence-status-note" id="download-availability-note" role="status" hidden></p>
+              <p class="evidence-status-note" id="evidence-status-note" role="status" hidden></p>
+              <div class="error-box" id="error-box" role="alert" hidden></div>
+              <details class="result-evidence" id="result-evidence" hidden>
+                <summary><span id="evidence-title">技术详情</span></summary>
+                <div class="evidence-summary" id="evidence-summary"></div>
+                <pre class="evidence-raw" id="evidence-raw"></pre>
+              </details>
+            </section>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </body>
+</html>

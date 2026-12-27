@@ -1,0 +1,29 @@
+{
+  "kind": "local_real_inference",
+  "source_sha256": "5d566601c6294dd2e5792171c8ed09ca23374dda7333f43f9dcd27e621a07d1d",
+  "model_sha256": "97656b1d61fbcb6ae57cde45d994579be129e94d0e425046a45a6198adf6f4a4",
+  "model": "BreizhCT SAM Synth CV_0",
+  "folds": 1,
+  "test_time_augmentation": false,
+  "device": "cuda:0",
+  "torch_version": "2.14.1+cu126",
+  "elapsed_seconds": 1.3803,
+  "input_shape": [
+    384,
+    384
+  ],
+  "normalization": {
+    "mean": 107.41193853581365,
+    "std": 219.96180535228203
+  },
+  "padding": "512x512, bottom/right, normalized value -1",
+  "display_window_normalized": [
+    -0.48832085728645325,
+    0.21180066466331482
+  ],
+  "prediction_range": [
+    -0.68030846118927,
+    0.7914340496063232
+  ],
+  "limitations": "Single slice selected geometrically, not validated against a paired target. DICOM conversion differs from the official dataset pipeline; not for clinical use."
+}

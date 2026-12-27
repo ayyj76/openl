@@ -1,0 +1,139 @@
+{
+  "description": "同一病例同一次增强前 MRI 序列中的五张切片；几何位置抽取，不依据病灶。",
+  "source": {
+    "citation": "Li, W., Newitt, D. C., Gibbs, J., Wilmes, L. J., Jones, E. F., Arasu, V. A., Strand, F., Onishi, N., Nguyen, A. A.-T., Kornak, J., Joe, B. N., Price, E. R., Ojeda-Fournier, H., Eghtedari, M., Zamora, K. W., Woodard, S. A., Umphrey, H., Bernreuter, W., Nelson, M., … Hylton, N. M. (2022). I-SPY 2 Breast Dynamic Contrast Enhanced MRI Trial (ISPY2) (Version 1) [Data set]. The Cancer Imaging Archive. https://doi.org/10.7937/TCIA.D8Z0-9T85",
+    "collection_url": "https://www.cancerimagingarchive.net/collection/ispy2/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "series_url": "https://services.cancerimagingarchive.net/nbia-api/services/v1/getImage?SeriesInstanceUID=1.3.6.1.4.1.14519.5.2.1.255486097546829566384821335782041987054",
+    "patient_id": "ISPY2-129973",
+    "study_description": "ISPY2_MRI_T0",
+    "study_instance_uid": "1.3.6.1.4.1.14519.5.2.1.125456955207790672527149758156830277167",
+    "series_instance_uid": "1.3.6.1.4.1.14519.5.2.1.255486097546829566384821335782041987054",
+    "series_description": "ISPY2: AX VIBE PRE FAT SAT",
+    "sop_instance_uid": "1.3.6.1.4.1.14519.5.2.1.91620749296741454719029368522623687814"
+  },
+  "selection": "TCIA 官方 getImage 序列 ZIP 中按 DICOM InstanceNumber 选取 24, 30, 36, 42, 48；切片 36 与原固定样本 SHA-256 一致。",
+  "samples": [
+    {
+      "id": "slice-24",
+      "label": "切片 24",
+      "file": "slice-24.dcm",
+      "thumbnail": "slice-24.png",
+      "sha256": "4ebc8d6d3ee1dbf433bd002509729ab92924e719a0fa5ace94ecd99b7c8ae39a",
+      "instance_number": 24,
+      "sop_instance_uid": "1.3.6.1.4.1.14519.5.2.1.113823042009368018951906028389703620386",
+      "rows": 384,
+      "columns": 384,
+      "image_position_patient_mm": [
+        -147.7371746889,
+        -128.7613678571,
+        46.0926143527
+      ],
+      "image_orientation_patient": [
+        0.9999939077,
+        0.0034906519,
+        0.0,
+        -0.0034906519,
+        0.9999939077,
+        0.0
+      ]
+    },
+    {
+      "id": "slice-30",
+      "label": "切片 30",
+      "file": "slice-30.dcm",
+      "thumbnail": "slice-30.png",
+      "sha256": "1aef2441a71c617b34ec50d9f7eb0155fb252301c7867aa5eb21d4f99a92b931",
+      "instance_number": 30,
+      "sop_instance_uid": "1.3.6.1.4.1.14519.5.2.1.185970063362974790315688810013335269562",
+      "rows": 384,
+      "columns": 384,
+      "image_position_patient_mm": [
+        -147.7371746889,
+        -128.7613678571,
+        31.0926143527
+      ],
+      "image_orientation_patient": [
+        0.9999939077,
+        0.0034906519,
+        0.0,
+        -0.0034906519,
+        0.9999939077,
+        0.0
+      ]
+    },
+    {
+      "id": "slice-36",
+      "label": "切片 36",
+      "file": "slice-36.dcm",
+      "thumbnail": "slice-36.png",
+      "sha256": "5d566601c6294dd2e5792171c8ed09ca23374dda7333f43f9dcd27e621a07d1d",
+      "instance_number": 36,
+      "sop_instance_uid": "1.3.6.1.4.1.14519.5.2.1.91620749296741454719029368522623687814",
+      "rows": 384,
+      "columns": 384,
+      "image_position_patient_mm": [
+        -147.7371746889,
+        -128.7613678571,
+        16.0926143527
+      ],
+      "image_orientation_patient": [
+        0.9999939077,
+        0.0034906519,
+        0.0,
+        -0.0034906519,
+        0.9999939077,
+        0.0
+      ]
+    },
+    {
+      "id": "slice-42",
+      "label": "切片 42",
+      "file": "slice-42.dcm",
+      "thumbnail": "slice-42.png",
+      "sha256": "fac13e9905e78eda24b7e490ec22caac21f1427661ef572d0daf5439d1184c34",
+      "instance_number": 42,
+      "sop_instance_uid": "1.3.6.1.4.1.14519.5.2.1.181406174344361571520751803931303533654",
+      "rows": 384,
+      "columns": 384,
+      "image_position_patient_mm": [
+        -147.7371746889,
+        -128.7613678571,
+        1.0926143527
+      ],
+      "image_orientation_patient": [
+        0.9999939077,
+        0.0034906519,
+        0.0,
+        -0.0034906519,
+        0.9999939077,
+        0.0
+      ]
+    },
+    {
+      "id": "slice-48",
+      "label": "切片 48",
+      "file": "slice-48.dcm",
+      "thumbnail": "slice-48.png",
+      "sha256": "a47347b474237f4d1d5cae8931ff2769b5d100fbcdf2e4d4f697711c5175ec67",
+      "instance_number": 48,
+      "sop_instance_uid": "1.3.6.1.4.1.14519.5.2.1.40142668242646967979034420222619878662",
+      "rows": 384,
+      "columns": 384,
+      "image_position_patient_mm": [
+        -147.7371746889,
+        -128.7613678571,
+        -13.9073856473
+      ],
+      "image_orientation_patient": [
+        0.9999939077,
+        0.0034906519,
+        0.0,
+        -0.0034906519,
+        0.9999939077,
+        0.0
+      ]
+    }
+  ]
+}
